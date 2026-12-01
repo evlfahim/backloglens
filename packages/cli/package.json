@@ -1,0 +1,11 @@
+{
+  "name": "@backloglens/cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": { "backloglens": "./src/cli.ts" },
+  "dependencies": { "@backloglens/core": "*" },
+  "scripts": {
+    "typecheck": "tsc --noEmit -p tsconfig.json"
+  }
+}

@@ -26,7 +26,7 @@ TypeScript monorepo: packages/core for ranking/snooze/merge logic, packages/cli 
 Keep all logic in packages/core with pure functions and a storage adapter; the Obsidian plugin later calls the same core through a small adapter and renders a sidebar/command palette queue, so the web UI, CLI and plugin share one ranked-queue engine
 
 ## Steps
-- [ ] 1. Initialize the repo with npm workspaces, TypeScript, Vitest and a root README placeholder
+- [x] 1. Initialize the repo with npm workspaces, TypeScript, Vitest and a root README placeholder
 - [ ] 2. Add packages/core with item, source and queue types and a failing test for merging issues, todos and notes
 - [ ] 3. Implement the merge/normalize step and verify mixed sources produce one queue
 - [ ] 4. Add ranking tests for due date, priority, effort and recency

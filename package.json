@@ -1,0 +1,23 @@
+{
+  "name": "backloglens",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local-first backlog triage: merges issues, todos and notes into one ranked queue with reasons and one-click snooze.",
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
