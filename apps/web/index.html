@@ -1,5 +1,66 @@
 <!doctype html>
 <html lang="en">
-  <head><meta charset="UTF-8" /><title>BacklogLens</title></head>
-  <body><div id="app"></div><script type="module" src="/src/main.ts"></script></body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BacklogLens</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>BacklogLens</h1>
+      <p class="tagline">Local-first triage: one ranked queue, one next action.</p>
+    </header>
+    <main>
+      <section id="next-action" class="panel"></section>
+      <section class="panel filters">
+        <h2>Filters</h2>
+        <div class="filter-row">
+          <label>Source
+            <select id="f-source">
+              <option value="">all</option>
+              <option value="issue">issue</option>
+              <option value="todo">todo</option>
+              <option value="note">note</option>
+            </select>
+          </label>
+          <label>Tag <input id="f-tag" type="text" placeholder="tag" /></label>
+          <label>Due before <input id="f-due-before" type="date" /></label>
+          <label>Due after <input id="f-due-after" type="date" /></label>
+          <label class="check"><input id="f-snoozed" type="checkbox" /> show snoozed</label>
+        </div>
+      </section>
+      <section class="panel">
+        <h2>Add item</h2>
+        <form id="add-form">
+          <input id="a-title" type="text" placeholder="Title" required />
+          <select id="a-source">
+            <option value="todo">todo</option>
+            <option value="issue">issue</option>
+            <option value="note">note</option>
+          </select>
+          <select id="a-urgency">
+            <option value="low">low</option>
+            <option value="medium" selected>medium</option>
+            <option value="high">high</option>
+            <option value="critical">critical</option>
+          </select>
+          <input id="a-due" type="date" />
+          <input id="a-tags" type="text" placeholder="tags,comma" />
+          <button type="submit">Add</button>
+        </form>
+      </section>
+      <section class="panel">
+        <div class="queue-head">
+          <h2>Queue</h2>
+          <div class="queue-actions">
+            <button id="export-btn">Export JSON</button>
+            <label class="import-label">Import JSON <input id="import-input" type="file" accept="application/json" /></label>
+          </div>
+        </div>
+        <ol id="queue"></ol>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>

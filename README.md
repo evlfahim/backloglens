@@ -2,18 +2,39 @@
 
 Local-first triage queue that merges issues, todos and notes into one ranked list and tells you the single next action with the reason.
 
-> Status: early scaffold. See SENTRY-PLAN.md for the roadmap.
-
 ## Layout
 
-- `packages/core` — ranking, snooze and merge logic (pure functions, storage adapter)
-- `packages/cli` — local commands (add, list, rank, snooze, export)
-- `apps/web` — local browser UI
+- `packages/core` — ranking, snooze, merge and storage logic (pure functions + storage adapter)
+- `packages/cli` — local commands (add, list, rank, snooze, unsnooze, export)
+- `apps/web` — local browser UI (Vite + TypeScript, no framework)
 
 ## Develop
 
 ```sh
 npm install
 npm test
+npm run typecheck
 npm run build
 ```
+
+## CLI
+
+```sh
+npm run start --workspace @backloglens/cli -- list
+npm run start --workspace @backloglens/cli -- rank
+npm run start --workspace @backloglens/cli -- add --title "Fix login" --source issue --urgency high --due 2026-12-05
+```
+
+Data file: `~/.backloglens/items.json` (override with `BACKLOGLENS_DATA`).
+
+## Web UI
+
+```sh
+npm run dev --workspace @backloglens/web
+```
+
+Open the printed URL. The queue view shows the next-action panel, filters (source, tag, due date, snoozed state), a ranked queue with reasons, one-click snooze/unsnooze/done, JSON export/import, and keyboard navigation (`j`/`k` move, `s` snooze, `u` unsnooze, `d` done, `/` focus tag filter). Items persist in `localStorage`.
+
+## Obsidian plugin (later)
+
+All logic lives in `packages/core` as pure functions (`mergeQueue`, `rankQueue`, `snoozeItem`, `unsnoozeItem`, `activeQueue`) with a `StorageAdapter` interface. An Obsidian plugin can import `@backloglens/core`, adapt its vault/file storage to the adapter, and render a sidebar/command-palette queue — the web UI, CLI and plugin share one ranked-queue engine.
