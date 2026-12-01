@@ -40,5 +40,5 @@ Keep all logic in packages/core with pure functions and a storage adapter; the O
 - [x] 12. Write the README with how to run the CLI/web app and how to wrap packages/core as an Obsidian plugin
 - [x] 13. Validate --effort/--priority/--due in CLI add and reject non-numeric or invalid dates with a clear error
 - [x] 14. Fix README/CLI tag flag mismatch (accept --tag or update docs) and make --snoozed work without --all
-- [ ] 15. Return a clean error for missing import files and include the offending value in invalid --source errors
+- [x] 15. Return a clean error for missing import files and include the offending value in invalid --source errors
 - [ ] 16. Show snooze reason in list/rank output and verify the README npm invocation examples actually run

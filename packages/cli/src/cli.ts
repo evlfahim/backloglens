@@ -77,7 +77,7 @@ async function main() {
         createdAt: now,
         updatedAt: now,
       };
-      if (!['issue', 'todo', 'note'].includes(item.source)) { console.error(`invalid --source: ${item.source}`); process.exit(1); }
+      if (flags.source === true || !['issue', 'todo', 'note'].includes(item.source)) { console.error(`invalid --source: ${flags.source === true ? '(missing value)' : item.source} (expected issue|todo|note)`); process.exit(1); }
       if (!['low', 'medium', 'high', 'critical'].includes(item.urgency)) { console.error(`invalid --urgency: ${item.urgency}`); process.exit(1); }
       if (item.dueDate !== undefined && isNaN(new Date(item.dueDate).getTime())) { console.error(`invalid --due date: ${item.dueDate}`); process.exit(1); }
       if (flags.effort !== undefined && (!/^-?\d+(\.\d+)?$/.test(String(flags.effort)) || !isFinite(item.effortMinutes!))) { console.error(`invalid --effort: ${flags.effort} (expected a number of minutes)`); process.exit(1); }
@@ -140,8 +140,22 @@ async function main() {
     }
     case 'import': {
       const file = flags.file as string | undefined;
-      const raw = file ? readFileSync(file, 'utf8') : readFileSync(0, 'utf8');
-      const merged = importQueue(raw, items);
+      let raw: string;
+      try {
+        raw = file ? readFileSync(file, 'utf8') : readFileSync(0, 'utf8');
+      } catch (e) {
+        const code = (e as NodeJS.ErrnoException).code;
+        if (code === 'ENOENT') console.error(`import: file not found: ${file}`);
+        else console.error(`import: could not read ${file ?? 'stdin'}: ${(e as Error).message}`);
+        process.exit(1);
+      }
+      let merged: BacklogItem[];
+      try {
+        merged = importQueue(raw!, items);
+      } catch (e) {
+        console.error(`import: invalid queue JSON: ${(e as Error).message}`);
+        process.exit(1);
+      }
       save(merged);
       console.log(`imported; queue now has ${merged.length} item(s)`);
       break;
