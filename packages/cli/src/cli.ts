@@ -77,8 +77,11 @@ async function main() {
         createdAt: now,
         updatedAt: now,
       };
-      if (!['issue', 'todo', 'note'].includes(item.source)) { console.error('invalid --source'); process.exit(1); }
-      if (!['low', 'medium', 'high', 'critical'].includes(item.urgency)) { console.error('invalid --urgency'); process.exit(1); }
+      if (!['issue', 'todo', 'note'].includes(item.source)) { console.error(`invalid --source: ${item.source}`); process.exit(1); }
+      if (!['low', 'medium', 'high', 'critical'].includes(item.urgency)) { console.error(`invalid --urgency: ${item.urgency}`); process.exit(1); }
+      if (item.dueDate !== undefined && isNaN(new Date(item.dueDate).getTime())) { console.error(`invalid --due date: ${item.dueDate}`); process.exit(1); }
+      if (flags.effort !== undefined && (!/^-?\d+(\.\d+)?$/.test(String(flags.effort)) || !isFinite(item.effortMinutes!))) { console.error(`invalid --effort: ${flags.effort} (expected a number of minutes)`); process.exit(1); }
+      if (flags.priority !== undefined && (!/^-?\d+(\.\d+)?$/.test(String(flags.priority)) || !isFinite(item.priority!))) { console.error(`invalid --priority: ${flags.priority} (expected a number)`); process.exit(1); }
       items.push(item);
       save(items);
       console.log(`added ${item.id}: ${item.title}`);
