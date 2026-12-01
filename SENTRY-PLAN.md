@@ -28,7 +28,7 @@ Keep all logic in packages/core with pure functions and a storage adapter; the O
 ## Steps
 - [x] 1. Initialize the repo with npm workspaces, TypeScript, Vitest and a root README placeholder
 - [x] 2. Add packages/core with item, source and queue types and a failing test for merging issues, todos and notes
-- [ ] 3. Implement the merge/normalize step and verify mixed sources produce one queue
+- [x] 3. Implement the merge/normalize step and verify mixed sources produce one queue
 - [ ] 4. Add ranking tests for due date, priority, effort and recency
 - [ ] 5. Implement the scoring engine with reasons and verify the top item is explainable
 - [ ] 6. Add one-click snooze with return date and reason, plus tests for snoozed items leaving the active queue

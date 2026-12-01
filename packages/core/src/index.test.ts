@@ -25,3 +25,23 @@ describe('mergeQueue', () => {
     expect(queue.items.map(i => i.source).sort()).toEqual(['issue', 'note', 'todo']);
   });
 });
+
+describe('mergeQueue normalization', () => {
+  it('dedupes by id keeping latest updatedAt', () => {
+    const q = mergeQueue([
+      item({ id: 'a', title: 'old', updatedAt: '2026-12-01T00:00:00Z' }),
+      item({ id: 'a', title: 'new', updatedAt: '2026-12-02T00:00:00Z' }),
+    ]);
+    expect(q.items).toHaveLength(1);
+    expect(q.items[0].title).toBe('new');
+  });
+
+  it('normalizes tags and drops invalid entries', () => {
+    const q = mergeQueue([
+      item({ id: 'a', title: 'x', tags: [' Foo ', 'foo', ''] }),
+      item({ id: '', title: 'no id' }),
+    ]);
+    expect(q.items).toHaveLength(1);
+    expect(q.items[0].tags).toEqual(['foo']);
+  });
+});

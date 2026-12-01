@@ -1,1 +1,3 @@
 - 2026-12-01 07:21 Step 1 done: Initialized npm workspaces monorepo (packages/core, packages/cli, apps/web) with TypeScript base config, Vitest, root README placeholder, and a passing scaffold test. npm install, npm test and npm run typecheck all pass.
+- 2026-12-01 07:22 Step 2 done: Added packages/core types (BacklogItem, ItemSource, Urgency, QueueFilter, Queue) and a failing mergeQueue test covering issues/todos/notes merging into one queue. Test fails as expected (merge module missing); implementation is step 3.
+- 2026-12-01 07:23 Step 3 done: Implemented merge/normalize in packages/core/src/merge.ts (normalizeItem + mergeQueue: tag normalization, dedupe by id keeping latest updatedAt, invalid-entry drop). Tests pass (3/3), typecheck clean.
