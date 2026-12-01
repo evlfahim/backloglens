@@ -33,7 +33,7 @@ function usage(): never {
 
 Commands:
   add --title T [--source issue|todo|note] [--urgency low|medium|high|critical]
-      [--due YYYY-MM-DD] [--tags a,b] [--effort MINUTES] [--priority N] [--context TEXT]
+      [--due YYYY-MM-DD] [--tag a,b | --tags a,b] [--effort MINUTES] [--priority N] [--context TEXT]
   list [--source S] [--tag T] [--snoozed] [--all]
   rank
   snooze <id> --until DATE [--reason TEXT]
@@ -69,7 +69,7 @@ async function main() {
         source: ((flags.source as ItemSource) || 'todo'),
         status: 'open',
         dueDate: flags.due as string | undefined,
-        tags: typeof flags.tags === 'string' ? flags.tags.split(',').map(t => t.trim()).filter(Boolean) : [],
+        tags: (typeof flags.tag === 'string' ? flags.tag : typeof flags.tags === 'string' ? flags.tags : '').split(',').map(t => t.trim()).filter(Boolean),
         urgency: ((flags.urgency as Urgency) || 'medium'),
         effortMinutes: flags.effort ? Number(flags.effort) : undefined,
         priority: flags.priority ? Number(flags.priority) : undefined,
@@ -89,10 +89,10 @@ async function main() {
     }
     case 'list': {
       let out = mergeQueue(items).items;
-      if (flags.all !== true) out = activeQueue(out);
+      if (flags.snoozed === true) out = out.filter(i => i.status === 'snoozed');
+      else if (flags.all !== true) out = activeQueue(out);
       if (flags.source) out = out.filter(i => i.source === flags.source);
       if (flags.tag) out = out.filter(i => i.tags.includes(String(flags.tag).toLowerCase()));
-      if (flags.snoozed === true) out = out.filter(i => i.status === 'snoozed');
       if (out.length === 0) { console.log('(queue is empty)'); break; }
       for (const i of out) console.log(fmtItem(i));
       break;
