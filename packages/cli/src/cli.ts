@@ -49,7 +49,10 @@ function fmtItem(i: BacklogItem): string {
   const bits = [`[${i.source}]`, i.id, i.title];
   if (i.dueDate) bits.push(`due ${i.dueDate.slice(0, 10)}`);
   if (i.urgency !== 'medium') bits.push(i.urgency);
-  if (i.status === 'snoozed') bits.push(`snoozed until ${(i.snoozedUntil ?? '').slice(0, 10)}`);
+  if (i.status === 'snoozed') {
+    bits.push(`snoozed until ${(i.snoozedUntil ?? '').slice(0, 10)}`);
+    if (i.snoozeReason) bits.push(`reason: ${i.snoozeReason}`);
+  }
   if (i.tags.length) bits.push(`#${i.tags.join(',#')}`);
   return bits.join(' ');
 }
@@ -99,14 +102,23 @@ async function main() {
     }
     case 'rank': {
       const ranked = rankQueue(activeQueue(mergeQueue(items).items));
-      if (ranked.length === 0) { console.log('(queue is empty)'); break; }
+      if (ranked.length === 0) console.log('(queue is empty)');
       ranked.forEach((r, idx) => {
         console.log(`${idx + 1}. [${r.score.toFixed(1)}] ${r.item.title}`);
         console.log(`   why: ${r.reason}`);
       });
-      const top = ranked[0];
-      console.log(`\nNext action: ${top.item.title}`);
-      console.log(`Reason: ${top.reason}`);
+      if (ranked.length) {
+        const top = ranked[0];
+        console.log(`\nNext action: ${top.item.title}`);
+        console.log(`Reason: ${top.reason}`);
+      }
+      const snoozed = mergeQueue(items).items.filter(i => i.status === 'snoozed');
+      if (snoozed.length) {
+        console.log('\nSnoozed:');
+        for (const i of snoozed) {
+          console.log(`  [${i.id}] ${i.title} — until ${(i.snoozedUntil ?? '').slice(0, 10)}${i.snoozeReason ? ` (${i.snoozeReason})` : ''}`);
+        }
+      }
       break;
     }
     case 'snooze': {
