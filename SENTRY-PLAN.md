@@ -36,5 +36,5 @@ Keep all logic in packages/core with pure functions and a storage adapter; the O
 - [x] 8. Add local storage adapter and verify data persists across runs
 - [x] 9. Build the web queue view with filters, next-action panel and snooze button
 - [x] 10. Add import/export for JSON and verify round-trip
-- [ ] 11. Add Obsidian-oriented note adapter and verify notes import into the same queue
+- [x] 11. Add Obsidian-oriented note adapter and verify notes import into the same queue
 - [ ] 12. Write the README with how to run the CLI/web app and how to wrap packages/core as an Obsidian plugin
