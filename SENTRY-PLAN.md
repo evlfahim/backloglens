@@ -33,7 +33,7 @@ Keep all logic in packages/core with pure functions and a storage adapter; the O
 - [x] 5. Implement the scoring engine with reasons and verify the top item is explainable
 - [x] 6. Add one-click snooze with return date and reason, plus tests for snoozed items leaving the active queue
 - [x] 7. Build the CLI with add, list, rank, snooze and export commands and verify output
-- [ ] 8. Add local storage adapter and verify data persists across runs
+- [x] 8. Add local storage adapter and verify data persists across runs
 - [ ] 9. Build the web queue view with filters, next-action panel and snooze button
 - [ ] 10. Add import/export for JSON and verify round-trip
 - [ ] 11. Add Obsidian-oriented note adapter and verify notes import into the same queue

@@ -1,22 +1,16 @@
 #!/usr/bin/env node
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
-import { homedir } from 'node:os';
-import { join } from 'node:path';
+import { writeFileSync } from 'node:fs';
 import {
   mergeQueue, rankQueue, snoozeItem, unsnoozeItem, activeQueue,
+  JsonFileStorage, defaultDataFile,
   type BacklogItem, type ItemSource, type Urgency,
 } from '@backloglens/core';
 
-const DATA_FILE = process.env.BACKLOGLENS_DATA || join(homedir(), '.backloglens', 'items.json');
+const DATA_FILE = process.env.BACKLOGLENS_DATA || defaultDataFile();
+const storage = new JsonFileStorage(DATA_FILE);
 
-function load(): BacklogItem[] {
-  if (!existsSync(DATA_FILE)) return [];
-  try { return JSON.parse(readFileSync(DATA_FILE, 'utf8')); } catch { return []; }
-}
-function save(items: BacklogItem[]) {
-  mkdirSync(join(DATA_FILE, '..'), { recursive: true });
-  writeFileSync(DATA_FILE, JSON.stringify(items, null, 2));
-}
+function load(): BacklogItem[] { return storage.load(); }
+function save(items: BacklogItem[]) { storage.save(items); }
 
 function parseArgs(argv: string[]): { cmd: string; flags: Record<string, string | boolean>; positional: string[] } {
   const [cmd = '', ...rest] = argv;
