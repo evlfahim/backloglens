@@ -1,0 +1,1 @@
+- 2026-12-01 07:21 Step 1 done: Initialized npm workspaces monorepo (packages/core, packages/cli, apps/web) with TypeScript base config, Vitest, root README placeholder, and a passing scaffold test. npm install, npm test and npm run typecheck all pass.
