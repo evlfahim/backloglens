@@ -3,9 +3,17 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "bin": { "backloglens": "./src/cli.ts" },
-  "dependencies": { "@backloglens/core": "*" },
+  "bin": {
+    "backloglens": "./bin/backloglens.mjs"
+  },
+  "dependencies": {
+    "@backloglens/core": "*"
+  },
   "scripts": {
-    "typecheck": "tsc --noEmit -p tsconfig.json"
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "start": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
   }
 }
