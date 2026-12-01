@@ -1,8 +1,8 @@
 #!/usr/bin/env node
-import { writeFileSync } from 'node:fs';
+import { writeFileSync, readFileSync } from 'node:fs';
 import {
   mergeQueue, rankQueue, snoozeItem, unsnoozeItem, activeQueue,
-  JsonFileStorage, defaultDataFile,
+  JsonFileStorage, defaultDataFile, serializeQueue, importQueue,
   type BacklogItem, type ItemSource, type Urgency,
 } from '@backloglens/core';
 
@@ -39,6 +39,7 @@ Commands:
   snooze <id> --until DATE [--reason TEXT]
   unsnooze <id>
   export [--file PATH]
+  import [--file PATH]
 
 Data file: ${DATA_FILE}`);
   process.exit(1);
@@ -128,10 +129,18 @@ async function main() {
       break;
     }
     case 'export': {
-      const file = (flags.file as string) || DATA_FILE;
-      const out = mergeQueue(items);
-      writeFileSync(file, JSON.stringify(out, null, 2));
-      console.log(`exported ${out.items.length} item(s) to ${file}`);
+      const file = flags.file as string | undefined;
+      const json = serializeQueue(items);
+      if (file) { writeFileSync(file, json); console.log(`exported ${items.length} item(s) to ${file}`); }
+      else console.log(json);
+      break;
+    }
+    case 'import': {
+      const file = flags.file as string | undefined;
+      const raw = file ? readFileSync(file, 'utf8') : readFileSync(0, 'utf8');
+      const merged = importQueue(raw, items);
+      save(merged);
+      console.log(`imported; queue now has ${merged.length} item(s)`);
       break;
     }
     default:

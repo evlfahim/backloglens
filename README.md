@@ -5,7 +5,7 @@ Local-first triage queue that merges issues, todos and notes into one ranked lis
 ## Layout
 
 - `packages/core` — ranking, snooze, merge and storage logic (pure functions + storage adapter)
-- `packages/cli` — local commands (add, list, rank, snooze, unsnooze, export)
+- `packages/cli` — local commands (add, list, rank, snooze, unsnooze, export, import)
 - `apps/web` — local browser UI (Vite + TypeScript, no framework)
 
 ## Develop
@@ -36,5 +36,7 @@ npm run dev --workspace @backloglens/web
 Open the printed URL. The queue view shows the next-action panel, filters (source, tag, due date, snoozed state), a ranked queue with reasons, one-click snooze/unsnooze/done, JSON export/import, and keyboard navigation (`j`/`k` move, `s` snooze, `u` unsnooze, `d` done, `/` focus tag filter). Items persist in `localStorage`.
 
 ## Obsidian plugin (later)
+
+JSON import/export: `export` writes a versioned envelope (`{version, exportedAt, items}`) to stdout or `--file`; `import` reads it (or a bare array / Queue shape) from `--file` or stdin and merges into the queue, deduping by id. The web app uses the same `serializeQueue`/`parseQueue` helpers.
 
 All logic lives in `packages/core` as pure functions (`mergeQueue`, `rankQueue`, `snoozeItem`, `unsnoozeItem`, `activeQueue`) with a `StorageAdapter` interface. An Obsidian plugin can import `@backloglens/core`, adapt its vault/file storage to the adapter, and render a sidebar/command-palette queue — the web UI, CLI and plugin share one ranked-queue engine.

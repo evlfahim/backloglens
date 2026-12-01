@@ -1,4 +1,5 @@
 import { mergeQueue } from '@backloglens/core/src/merge';
+import { serializeQueue, parseQueue } from '@backloglens/core/src/import-export';
 import { rankQueue } from '@backloglens/core/src/rank';
 import { snoozeItem, unsnoozeItem, activeQueue } from '@backloglens/core/src/snooze';
 import type { BacklogItem, ItemSource, Urgency } from '@backloglens/core/src/types';
@@ -153,7 +154,7 @@ $('add-form').addEventListener('submit', (e) => {
 
 // export / import
 $('export-btn').addEventListener('click', () => {
-  const blob = new Blob([JSON.stringify(mergeQueue(items), null, 2)], { type: 'application/json' });
+  const blob = new Blob([serializeQueue(items)], { type: 'application/json' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url; a.download = 'backloglens-export.json'; a.click();
@@ -163,9 +164,7 @@ $('import-input').addEventListener('change', async (e) => {
   const file = (e.target as HTMLInputElement).files?.[0];
   if (!file) return;
   try {
-    const parsed = JSON.parse(await file.text());
-    const arr = Array.isArray(parsed) ? parsed : parsed.items;
-    if (!Array.isArray(arr)) throw new Error('not a JSON array');
+    const arr = parseQueue(await file.text());
     items = mergeQueue([...items, ...arr]).items;
     save(items); render();
   } catch (err) { window.alert('Import failed: ' + (err as Error).message); }
