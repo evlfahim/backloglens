@@ -1,0 +1,40 @@
+# BacklogLens
+
+> A local-first triage queue that merges issues, todos and notes into one ranked list and tells you the single next action with the reason, instead of leaving you to sort a kanban board by feel.
+
+Task: BacklogLens: local-first backlog triage that merges issues, todos and notes into a ranked queue with reasons and one-click snooze; better than kanban by explaining the next action, later an Obsidian plugin #productivity #obsidian #web _(idea from Jarvis)_
+
+## Why it is better than what exists
+- Kanban boards that show status but not priority
+- Todo apps that store items but do not explain why one matters now
+- Issue trackers that separate tasks from notes and context
+- Obsidian inbox notes that are not actionable
+
+## Features
+- Unified item model for issues, todos and notes with source, due date, tags, urgency and context
+- Ranking engine that scores items by due date, effort, dependencies, recency and explicit priority, with a human-readable reason per item
+- One-click snooze with return date and reason
+- Next-action panel showing the top item, why it is first and the exact next step
+- Local-first storage with import/export and no required accounts
+- Keyboard-first queue view with filters for source, tag, due date and snoozed state
+- Obsidian-compatible note sync later, with core logic independent of the UI
+
+## Stack
+TypeScript monorepo: packages/core for ranking/snooze/merge logic, packages/cli for local commands, apps/web for a local browser UI; Node 20+, Vite, Vitest, SQLite via better-sqlite3 or plain JSON file fallback, no paid services
+
+## Becoming a plugin
+Keep all logic in packages/core with pure functions and a storage adapter; the Obsidian plugin later calls the same core through a small adapter and renders a sidebar/command palette queue, so the web UI, CLI and plugin share one ranked-queue engine
+
+## Steps
+- [ ] 1. Initialize the repo with npm workspaces, TypeScript, Vitest and a root README placeholder
+- [ ] 2. Add packages/core with item, source and queue types and a failing test for merging issues, todos and notes
+- [ ] 3. Implement the merge/normalize step and verify mixed sources produce one queue
+- [ ] 4. Add ranking tests for due date, priority, effort and recency
+- [ ] 5. Implement the scoring engine with reasons and verify the top item is explainable
+- [ ] 6. Add one-click snooze with return date and reason, plus tests for snoozed items leaving the active queue
+- [ ] 7. Build the CLI with add, list, rank, snooze and export commands and verify output
+- [ ] 8. Add local storage adapter and verify data persists across runs
+- [ ] 9. Build the web queue view with filters, next-action panel and snooze button
+- [ ] 10. Add import/export for JSON and verify round-trip
+- [ ] 11. Add Obsidian-oriented note adapter and verify notes import into the same queue
+- [ ] 12. Write the README with how to run the CLI/web app and how to wrap packages/core as an Obsidian plugin
